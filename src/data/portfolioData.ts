@@ -9,6 +9,7 @@ export interface ProjectItem {
   tags: string[];
   repoUrl: string;
   liveUrl?: string;
+  liveLabel?: string;
   accent: "copper" | "cyan" | "emerald";
   metrics: Array<{ label: string; value: string }>;
 }
@@ -60,6 +61,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["React 18", "FastAPI", "Workers", "KaTeX", "RAG", "GH Pages"],
     repoUrl: "https://github.com/faertong123/ic-rag-workbench",
     liveUrl: "https://faertong123.github.io/ic-rag-workbench/",
+    liveLabel: "Launch App",
     accent: "copper",
     metrics: [
       { label: "知识库", value: "10 Docs" },

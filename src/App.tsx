@@ -223,7 +223,7 @@ export default function App() {
                     {project.liveUrl && (
                       <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn primary">
                         <ExternalLink size={14} />
-                        在线运行
+                        {project.liveLabel ?? "Live Demo"}
                       </a>
                     )}
                     <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn">
