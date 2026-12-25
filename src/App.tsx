@@ -147,11 +147,11 @@ export default function App() {
                 <div className="telemetry-row">
                   <div className="telemetry-tile">
                     <span>OPEN-SOURCE REPOS</span>
-                    <strong className="mono">5 Flagship Apps</strong>
+                    <strong className="mono">6 Flagship Apps</strong>
                   </div>
                   <div className="telemetry-tile">
                     <span>LIVE INTERACTIVE TOOLS</span>
-                    <strong className="mono">18+ Sim &amp; EDA Tools</strong>
+                    <strong className="mono">20+ Sim &amp; EDA Tools</strong>
                   </div>
                   <div className="telemetry-tile">
                     <span>LICENSE STANCE</span>
@@ -177,7 +177,7 @@ export default function App() {
                 <h2 className="section-title">开源项目矩阵</h2>
               </div>
               <p className="section-desc">
-                每个项目均配有单元测试、自动化 CI/CD 或 GitHub Pages 在线演示，全部采用 MITNC-1.0 开源。
+                每个项目均配有单元测试、自动化 CI/CD 或 GitHub Pages 在线运行，全部采用 MITNC-1.0 开源。
               </p>
             </div>
 
@@ -223,7 +223,7 @@ export default function App() {
                     {project.liveUrl && (
                       <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn primary">
                         <ExternalLink size={14} />
-                        Live Demo
+                        在线运行
                       </a>
                     )}
                     <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn">
@@ -316,7 +316,8 @@ export default function App() {
               © {PROFILE.year} {PROFILE.handle} · Built with React + Vite · {PROFILE.license}
             </span>
             <div className="footer-links">
-              <a href="https://github.com/faertong123/ic-rag-workbench" target="_blank" rel="noreferrer">ic-rag-workbench</a>
+              <a href="https://faertong123.github.io/ic-rag-workbench/" target="_blank" rel="noreferrer">ic-rag-workbench</a>
+              <a href="https://faertong123.github.io/riscv-pipeline-lab/" target="_blank" rel="noreferrer">riscv-pipeline-lab</a>
               <a href="https://faertong123.github.io/verilog-playground/" target="_blank" rel="noreferrer">verilog-playground</a>
               <a href="https://faertong123.github.io/chip-layout-studio/" target="_blank" rel="noreferrer">chip-layout-studio</a>
               <a href="https://faertong123.github.io/ic-physics-lab/" target="_blank" rel="noreferrer">ic-physics-lab</a>

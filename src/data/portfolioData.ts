@@ -3,7 +3,7 @@ export interface ProjectItem {
   name: string;
   subtitle: string;
   version: string;
-  category: "AI × RAG" | "Physics Sim" | "IC Toolbox" | "HDL / EDA" | "Mask Layout";
+  category: "AI × RAG" | "CPU Arch" | "Physics Sim" | "IC Toolbox" | "HDL / EDA" | "Mask Layout";
   description: string;
   highlights: string[];
   tags: string[];
@@ -51,19 +51,43 @@ export const PROJECTS: ProjectItem[] = [
     version: "v3.0",
     category: "AI × RAG",
     description:
-      "面向集成电路全课程体系的严格可溯源问答工作台，支持 FastAPI 本地运行与 Cloudflare Workers BYOK 边缘无密钥双模式。",
+      "面向集成电路全课程体系的严格可溯源问答工作台，支持 GitHub Pages 纯浏览器静态版（免 Key 离线检索）、Cloudflare Workers BYOK 与 FastAPI 本地三模运行。",
     highlights: [
       "10 篇深度专业讲义（62 chunks）、20 题召回与拒答评测集、真 KaTeX 论文级公式渲染",
       "45 节点 53 边交互式 IC 知识图谱 + 30 道离线刷题库 + 错题本与对话 Markdown 导出",
-      "6 档 Thinking Level + 多轮检索上下文 + SSRF 与路径穿越纵深加固",
+      "6 档 Thinking Level + 多轮检索上下文 + 纯前端免 Key 检索与 SSRF 纵深加固",
     ],
-    tags: ["React 18", "FastAPI", "Workers", "KaTeX", "RAG", "BYOK"],
+    tags: ["React 18", "FastAPI", "Workers", "KaTeX", "RAG", "GH Pages"],
     repoUrl: "https://github.com/faertong123/ic-rag-workbench",
+    liveUrl: "https://faertong123.github.io/ic-rag-workbench/",
     accent: "copper",
     metrics: [
       { label: "知识库", value: "10 Docs" },
       { label: "知识图谱", value: "45 Nodes" },
       { label: "题库", value: "30 MCQs" },
+    ],
+  },
+  {
+    id: "riscv-pipeline-lab",
+    name: "riscv-pipeline-lab",
+    subtitle: "浏览器端 RV32I 五级流水线 CPU 仿真器",
+    version: "v1.0",
+    category: "CPU Arch",
+    description:
+      "零后端纯 TypeScript RV32I 两遍汇编器与五级流水线（IF→ID→EX→MEM→WB）周期精确仿真器，实时可视化数据前递、气泡停顿与分支冲刷。",
+    highlights: [
+      "支持 EX→EX / MEM→EX 前递旁路 ON/OFF 一键对比，实时计算加速比与 CPI",
+      "Load-Use 必停 1 周期气泡、EX 级分支冲刷、sw 数据前递与 jal/ret 函数调用",
+      "交互式时空甘特图点击回溯任意周期，5 套经典实验预设 + 32 寄存器/64 字内存观测",
+    ],
+    tags: ["RISC-V", "RV32I", "Pipeline", "Forwarding", "SVG", "GH Pages"],
+    repoUrl: "https://github.com/faertong123/riscv-pipeline-lab",
+    liveUrl: "https://faertong123.github.io/riscv-pipeline-lab/",
+    accent: "emerald",
+    metrics: [
+      { label: "流水线", value: "5 Stages" },
+      { label: "预设实验", value: "5 RV32I" },
+      { label: "单元测试", value: "18 Pass" },
     ],
   },
   {
@@ -85,7 +109,7 @@ export const PROJECTS: ProjectItem[] = [
     accent: "cyan",
     metrics: [
       { label: "预设实验", value: "6 RTL" },
-      { label: "单元测试", value: "22 Pass" },
+      { label: "单元测试", value: "25 Pass" },
       { label: "波形导出", value: ".VCD" },
     ],
   },
@@ -109,7 +133,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: "工艺图层", value: "6 Layers" },
       { label: "DRC 规则", value: "6 Rules" },
-      { label: "单元测试", value: "14 Pass" },
+      { label: "单元测试", value: "17 Pass" },
     ],
   },
   {
@@ -172,8 +196,8 @@ export const SKILL_TRACKS: SkillTrack[] = [
         items: ["PN 结 / Shockley", "MOSFET 夹断 / CLM", "FinFET → GAA 纳米片", "光刻/RIE/RTA/CMP 全流程"],
       },
       {
-        name: "数字 RTL 与版图 EDA",
-        items: ["Verilog 子集编译与仿真", "FSM / CDC / VCD 导出", "6 层 CMOS 版图绘制", "DRC / 器件提取 / 2.5D 视图"],
+        name: "体系结构、RTL 与版图 EDA",
+        items: ["RISC-V RV32I 五级流水线", "前递旁路 / 冒险检测", "Verilog 子集编译与仿真", "6 层 CMOS 版图与 DRC"],
       },
       {
         name: "模拟、存储与计算",
@@ -224,9 +248,9 @@ export const ROADMAP: RoadmapStep[] = [
   },
   {
     phase: "04",
-    title: "EDA 深度联调与硬件实验生态",
-    status: "NEXT",
-    summary: "探索门级网表综合可视化、SPICE 轻量波形联调与更多集成电路课程实验套件。",
+    title: "RISC-V 五级流水线仿真器 & 纯静态网页版 RAG",
+    status: "SHIPPED",
+    summary: "发布 RV32I 流水线冒险仿真器并上线 IC-RAG 纯浏览器静态版，全站统一小Gem图标。",
   },
 ];
 
@@ -250,7 +274,7 @@ export function runTerminalCommand(raw: string): { lines: string[]; clear?: bool
         lines: [
           "Available commands:",
           "  whoami        — About faertong123",
-          "  ls projects   — List all 5 flagship open-source repos & live demos",
+          "  ls projects   — List all 6 flagship open-source web apps",
           "  skills        — Dual-track IC Hardware × AI Software matrix",
           "  stack         — Languages, frameworks & deployment tooling",
           "  license       — Open-source licensing stance (MITNC-1.0)",
@@ -262,9 +286,9 @@ export function runTerminalCommand(raw: string): { lines: string[]; clear?: bool
         lines: [
           "handle    : faertong123",
           "track     : Integrated Circuit Engineering Technology × LLM/RAG",
-          "focus     : Mask Layout → Physics → Verilog RTL → Grounded AI Workbenches",
+          "focus     : Mask Layout → Physics → Verilog RTL → RISC-V CPU → Grounded AI",
           "github    : https://github.com/faertong123",
-          "ecosystem : 6 public repos · 5 live sites · 100% MITNC-1.0",
+          "ecosystem : 7 public repos · 7 live sites · 100% MITNC-1.0",
         ],
       };
     case "ls":
@@ -273,15 +297,17 @@ export function runTerminalCommand(raw: string): { lines: string[]; clear?: bool
       return {
         lines: [
           "drwxr-xr-x  ic-rag-workbench    [v3.0]  10-doc RAG + KaTeX + 45N Graph + 30 MCQs",
-          "            repo: https://github.com/faertong123/ic-rag-workbench",
+          "            app : https://faertong123.github.io/ic-rag-workbench/",
+          "drwxr-xr-x  riscv-pipeline-lab  [v1.0]  RV32I 5-stage CPU, forwarding & Gantt",
+          "            app : https://faertong123.github.io/riscv-pipeline-lab/",
           "drwxr-xr-x  verilog-playground  [v1.0]  TS Verilog compiler, waveform & VCD export",
-          "            live: https://faertong123.github.io/verilog-playground/",
+          "            app : https://faertong123.github.io/verilog-playground/",
           "drwxr-xr-x  chip-layout-studio  [v1.0]  6-layer CMOS editor, DRC & 2.5D stack view",
-          "            live: https://faertong123.github.io/chip-layout-studio/",
+          "            app : https://faertong123.github.io/chip-layout-studio/",
           "drwxr-xr-x  ic-physics-lab      [v2.0]  PN / MOSFET / CMOS / Fab / Timing Sim",
-          "            live: https://faertong123.github.io/ic-physics-lab/",
+          "            app : https://faertong123.github.io/ic-physics-lab/",
           "drwxr-xr-x  silicon-atlas       [v1.0]  74-Series / RC Bode / IEEE-754 / Nodes",
-          "            live: https://faertong123.github.io/silicon-atlas/",
+          "            app : https://faertong123.github.io/silicon-atlas/",
         ],
       };
     case "skills":
@@ -298,7 +324,7 @@ export function runTerminalCommand(raw: string): { lines: string[]; clear?: bool
         lines: [
           "frontend  : React 18, TypeScript, Vite 6, KaTeX, Pure CSS View Transitions",
           "backend   : Python FastAPI, Cloudflare Workers (TypeScript)",
-          "testing   : pytest (25/25), Node.js 24 native --test TS (64/64)",
+          "testing   : pytest (25/25), Node.js 24 native --test TS (88/88)",
           "delivery  : GitHub Actions CI/CD, GitHub Pages",
         ],
       };
