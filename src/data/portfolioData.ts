@@ -60,7 +60,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ["React 18", "FastAPI", "Workers", "KaTeX", "RAG", "GH Pages"],
     repoUrl: "https://github.com/faertong123/ic-rag-workbench",
-    liveUrl: "https://faertong123.github.io/ic-rag-workbench/",
+    liveUrl: "https://021491.xyz/",
     liveLabel: "Launch App",
     accent: "copper",
     metrics: [
@@ -299,7 +299,7 @@ export function runTerminalCommand(raw: string): { lines: string[]; clear?: bool
       return {
         lines: [
           "drwxr-xr-x  ic-rag-workbench    [v3.0]  10-doc RAG + KaTeX + 45N Graph + 30 MCQs",
-          "            app : https://faertong123.github.io/ic-rag-workbench/",
+          "            app : https://021491.xyz/",
           "drwxr-xr-x  riscv-pipeline-lab  [v1.0]  RV32I 5-stage CPU, forwarding & Gantt",
           "            app : https://faertong123.github.io/riscv-pipeline-lab/",
           "drwxr-xr-x  verilog-playground  [v1.0]  TS Verilog compiler, waveform & VCD export",

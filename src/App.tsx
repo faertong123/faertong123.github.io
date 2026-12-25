@@ -316,7 +316,7 @@ export default function App() {
               © {PROFILE.year} {PROFILE.handle} · Built with React + Vite · {PROFILE.license}
             </span>
             <div className="footer-links">
-              <a href="https://faertong123.github.io/ic-rag-workbench/" target="_blank" rel="noreferrer">ic-rag-workbench</a>
+              <a href="https://021491.xyz/" target="_blank" rel="noreferrer">ic-rag-workbench</a>
               <a href="https://faertong123.github.io/riscv-pipeline-lab/" target="_blank" rel="noreferrer">riscv-pipeline-lab</a>
               <a href="https://faertong123.github.io/verilog-playground/" target="_blank" rel="noreferrer">verilog-playground</a>
               <a href="https://faertong123.github.io/chip-layout-studio/" target="_blank" rel="noreferrer">chip-layout-studio</a>
