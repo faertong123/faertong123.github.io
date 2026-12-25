@@ -147,11 +147,11 @@ export default function App() {
                 <div className="telemetry-row">
                   <div className="telemetry-tile">
                     <span>OPEN-SOURCE REPOS</span>
-                    <strong className="mono">3 Flagship Apps</strong>
+                    <strong className="mono">5 Flagship Apps</strong>
                   </div>
                   <div className="telemetry-tile">
-                    <span>LIVE INTERACTIVE LABS</span>
-                    <strong className="mono">10+ Sim &amp; Calc Tools</strong>
+                    <span>LIVE INTERACTIVE TOOLS</span>
+                    <strong className="mono">18+ Sim &amp; EDA Tools</strong>
                   </div>
                   <div className="telemetry-tile">
                     <span>LICENSE STANCE</span>
@@ -316,15 +316,11 @@ export default function App() {
               © {PROFILE.year} {PROFILE.handle} · Built with React + Vite · {PROFILE.license}
             </span>
             <div className="footer-links">
-              <a href="https://github.com/faertong123/ic-rag-workbench" target="_blank" rel="noreferrer">
-                ic-rag-workbench
-              </a>
-              <a href="https://faertong123.github.io/ic-physics-lab/" target="_blank" rel="noreferrer">
-                ic-physics-lab
-              </a>
-              <a href="https://faertong123.github.io/silicon-atlas/" target="_blank" rel="noreferrer">
-                silicon-atlas
-              </a>
+              <a href="https://github.com/faertong123/ic-rag-workbench" target="_blank" rel="noreferrer">ic-rag-workbench</a>
+              <a href="https://faertong123.github.io/verilog-playground/" target="_blank" rel="noreferrer">verilog-playground</a>
+              <a href="https://faertong123.github.io/chip-layout-studio/" target="_blank" rel="noreferrer">chip-layout-studio</a>
+              <a href="https://faertong123.github.io/ic-physics-lab/" target="_blank" rel="noreferrer">ic-physics-lab</a>
+              <a href="https://faertong123.github.io/silicon-atlas/" target="_blank" rel="noreferrer">silicon-atlas</a>
             </div>
           </div>
         </footer>
